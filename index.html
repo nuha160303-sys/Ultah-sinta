@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sinta</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.start{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4b7d;
+cursor:pointer;
+}
+
+.main{
+display:none;
+padding-top:40px;
+}
+
+img{
+width:260px;
+border-radius:20px;
+animation:zoom 6s infinite alternate;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+@keyframes zoom{
+from{transform:scale(1)}
+to{transform:scale(1.08)}
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:25px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px)}
+100%{transform:translateY(100vh)}
+}
+
+.text{
+max-width:500px;
+margin:auto;
+padding:20px;
+line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="start" id="start">
+<h1>💌 Pesan Spesial Untuk Sinta Bella</h1>
+<button onclick="buka()">Buka Pesannya</button>
+</div>
+
+<div class="main" id="main">
+
+<h1>🎉 Selamat Ulang Tahun 🎉</h1>
+<h2>Sinta Bella</h2>
+
+<img id="foto" src="sinta1.jpg">
+
+<div class="text">
+<p>
+Selamat ulang tahun teh cantik ❤️
+<br><br>
+Mungkin sudah banyak kata-kata yang kamu tahu  
+dan aku juga tidak punya kata yang terlalu indah.
+<br><br>
+Aku cuma bisa mendoakan yang <b>paling terdebest</b> buat kamu.
+<br><br>
+Terus maju capai impianmu sampai suatu saat waktu berkata
+<br>
+<b>"Cukup untuk kali ini."</b>
+<br><br>
+Semoga bahagia selalu ✨
+</p>
+</div>
+
+<h3>From Temanmu 🤍</h3>
+
+</div>
+
+<audio id="lagu">
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function buka(){
+document.getElementById("start").style.display="none"
+document.getElementById("main").style.display="block"
+document.getElementById("lagu").play()
+
+for(let i=0;i<40;i++){
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+heart.style.left=Math.random()*100+"%"
+heart.style.animationDuration=(Math.random()*5+3)+"s"
+document.body.appendChild(heart)
+}
+}
+
+let fotos=["sinta1.jpg","sinta2.jpg"]
+let i=0
+
+setInterval(function(){
+i++
+if(i>=fotos.length){i=0}
+document.getElementById("foto").src=fotos[i]
+},4000)
+</script>
+
+</body>
+</html>
